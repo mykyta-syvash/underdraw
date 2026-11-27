@@ -46,7 +46,7 @@ figure.destroy();
 
 ```html
 <div id="gear"></div>
-<script src="https://unpkg.com/underdraw/dist/underdraw.iife.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/underdraw/dist/underdraw.iife.js"></script>
 <script>Underdraw.gear(document.getElementById("gear"), { play: true });</script>
 ```
 
