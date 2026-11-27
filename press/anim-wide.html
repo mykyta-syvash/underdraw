@@ -1,0 +1,76 @@
+<!doctype html>
+<!-- The LinkedIn animation: one frame per ?t=<seconds>, drawn deterministically for capture. -->
+<html data-theme="dark"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"PP Neue Montreal";src:url("http://localhost:5181/fonts/PPNeueMontreal-Semibold.otf");font-weight:600}
+@font-face{font-family:"Geist Mono";src:url("../site/fonts/geist-mono-latin-400-normal.woff2");font-weight:400}
+@font-face{font-family:"Geist Mono";src:url("../site/fonts/geist-mono-latin-500-normal.woff2");font-weight:500}
+:root{--paper:#0a0a0b;--rule:#1d1d20;--ink:#ececea;--soft:#8a8a92;--underdraw-font:"Geist Mono",monospace}
+*{box-sizing:border-box;margin:0;transition:none!important}
+body{width:1600px;height:1000px;overflow:hidden;background:var(--paper);color:var(--ink);display:flex;flex-direction:column}
+.lbl{font:500 15px/1 "Geist Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.lbl b{font-weight:500;color:var(--ink)}
+.row{display:flex;justify-content:space-between;align-items:center;padding:30px 40px}
+#wm{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.grid>div{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.grid>div:nth-child(4n){border-right:0}
+.foot{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:0 40px}
+h1{font:600 52px/1 "PP Neue Montreal",Inter,system-ui,sans-serif;letter-spacing:-.04em}
+</style></head>
+<body>
+<div class="row"><span class="lbl"><b>Underdraw</b> · 56 drafting figures</span><span class="lbl">Designed by <b>Mykyta Syvash</b></span></div>
+<div id="wm"></div>
+<div class="grid" id="grid"></div>
+
+<script type="module">
+import { mount, figures } from '../src/index.js';
+import wm from '../site/wordmark.js';
+
+const T = Number(new URLSearchParams(location.search).get('t') || 0);
+const clamp = v => Math.max(0, Math.min(1, v));
+const ease = v => { v = clamp(v); return v * v * (3 - 2 * v); };
+const G0 = 3.3, G1 = 7.2;                       // gesture on, gesture off
+const gestureK = t => ease((t - G0) / .5) * (1 - ease((t - G1) / .5));
+
+// [figure, when its construction starts]
+const items = [[wm, .25, 'wm']];
+['lock', 'funnel', 'gauge', 'bolt'].forEach((id, i) => items.push([figures.find(f => f.id === id), .9 + i * .18, id]));
+
+const grid = document.getElementById('grid');
+const handles = items.map(([def, start, id], i) => {
+  const host = id === 'wm' ? document.getElementById('wm') : grid.appendChild(document.createElement('div'));
+  const h = mount(host, def, id === 'wm' ? { intro: false, caption: false, inspect: false } : { intro: false, title: `${String(i).padStart(2, '0')} ${def.name}` });
+  h.element.classList.remove('ud-on', 'ud-still');
+  return { h, def, start, id };
+});
+
+function frame(t) {
+  for (const { h, def, start, id } of handles) {
+    const st = h.__state, root = h.element;
+    const k = gestureK(t), ek = ease(k);
+    const phase = Math.max(0, t - G0 - .2);
+    // the wordmark goes from hairline to its heaviest weight and stays there
+    if (id === 'wm') { st.mem.t = 6 + 22 * ease((t - 1.6) / 4.6); st.draw(st.make({ k: 0, ek: 0, phase: 0, t: 0, dt: 0, mem: st.mem })); }
+    else { st.mem = {}; st.draw(st.make({ k, ek, phase, t: phase, dt: 0, mem: st.mem })); }
+    const c = ease((t - start) / 1.1), s = ease((t - start - .75) / .5), d = ease((t - start - 1.15) / .45);
+    // everything fades out at the end, so the loop starts from a blank sheet without a jump
+    const out = 1 - ease((t - 8.15) / .45);
+    root.querySelectorAll('.ud-draw').forEach(e => { e.style.strokeDashoffset = String(1 - c); });
+    root.querySelectorAll('.ud-fade').forEach(e => { e.style.opacity = String(c); });
+    root.querySelectorAll('.ud-con').forEach(e => { e.style.opacity = String(out * (e.classList.contains('ud-over') ? .5 * s : 1)); });
+    root.querySelector('.ud-shape').style.opacity = String(s * out);
+    root.querySelector('.ud-dims').style.opacity = String(d * out);
+    if (id === 'gauge') {
+      const on = t > G0 + .5 && t < G1;
+      root.classList.toggle('ud-hot', on);
+      st.pointer = on ? (() => { const p = st.cur.points.find(p => p.n === 'Needle'); return { x: p.p[0], y: p.p[1] }; })() : null;
+      if (on) st.inspect();
+    }
+    root.querySelector('.ud-ui').style.opacity = String(out * (root.classList.contains('ud-hot') ? 1 : 0));
+  }
+}
+await document.fonts.ready;
+frame(T);
+document.body.dataset.ready = '1';
+</script></body></html>

@@ -61,13 +61,13 @@ function frame(t) {
     root.querySelectorAll('.ud-con').forEach(e => { e.style.opacity = String(out * (e.classList.contains('ud-over') ? .5 * s : 1)); });
     root.querySelector('.ud-shape').style.opacity = String(s * out);
     root.querySelector('.ud-dims').style.opacity = String(d * out);
-    root.querySelector('.ud-ui').style.opacity = String(out * (root.classList.contains('ud-hot') ? 1 : 0));
     if (id === 'gauge') {
       const on = t > G0 + .5 && t < G1;
       root.classList.toggle('ud-hot', on);
       st.pointer = on ? (() => { const p = st.cur.points.find(p => p.n === 'Needle'); return { x: p.p[0], y: p.p[1] }; })() : null;
       if (on) st.inspect();
     }
+    root.querySelector('.ud-ui').style.opacity = String(out * (root.classList.contains('ud-hot') ? 1 : 0));
   }
 }
 await document.fonts.ready;
