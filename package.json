@@ -1,0 +1,78 @@
+{
+  "name": "underdraw",
+  "version": "0.1.0",
+  "description": "Drafting figures for the web. Fifty-six figures that show the geometry they are built from, with dimensions that measure themselves as they move. For React and for anything with a DOM.",
+  "keywords": [
+    "illustration",
+    "icons",
+    "svg",
+    "animation",
+    "drafting",
+    "blueprint",
+    "dimensions",
+    "react",
+    "hero",
+    "empty-state"
+  ],
+  "author": "Mykyta Syvash (https://mykytasyvash.art)",
+  "license": "MIT",
+  "homepage": "https://mykytasyvash.art/underdraw",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mykyta-syvash/underdraw.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mykyta-syvash/underdraw/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "main": "./src/index.js",
+  "module": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./react": {
+      "types": "./src/react.d.ts",
+      "default": "./src/react.js"
+    },
+    "./geometry": {
+      "types": "./src/geometry.d.ts",
+      "default": "./src/geometry.js"
+    },
+    "./figures/*": "./src/figures/*.js",
+    "./package.json": "./package.json"
+  },
+  "unpkg": "./dist/underdraw.iife.js",
+  "jsdelivr": "./dist/underdraw.iife.js",
+  "files": [
+    "src",
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/figures.test.js",
+    "build": "node scripts/build.mjs",
+    "lab": "node scripts/serve.mjs",
+    "audit": "node scripts/audit.mjs",
+    "site": "node scripts/site.mjs",
+    "prepublishOnly": "npm test && npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

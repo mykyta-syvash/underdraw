@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Underdraw · Drafting figures for the web, by Mykyta Syvash</title>
+<meta name="description" content="Fifty-six animated figures for product sites, designed by Mykyta Syvash. Each one keeps its construction in view and measures itself as it moves. For React and plain DOM, with no dependencies.">
+<meta name="author" content="Mykyta Syvash">
+<link rel="canonical" href="https://mykytasyvash.art/underdraw">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<meta name="theme-color" content="#0a0a0b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mykyta Syvash">
+<meta property="og:title" content="Underdraw · Drafting figures for the web">
+<meta property="og:description" content="Fifty-six animated figures that show how they're drawn. Designed by Mykyta Syvash. Free and MIT.">
+<meta property="og:url" content="https://mykytasyvash.art/underdraw">
+<meta property="og:image" content="https://mykytasyvash.art/underdraw/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Underdraw · Drafting figures for the web">
+<meta name="twitter:description" content="Fifty-six animated figures that show how they're drawn. Designed by Mykyta Syvash.">
+<meta name="twitter:image" content="https://mykytasyvash.art/underdraw/og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "Underdraw",
+  "description": "Fifty-six animated drafting figures for product sites. Each one keeps its construction in view and measures itself as it moves.",
+  "url": "https://mykytasyvash.art/underdraw",
+  "codeRepository": "https://github.com/mykyta-syvash/underdraw",
+  "programmingLanguage": "JavaScript",
+  "license": "https://opensource.org/licenses/MIT",
+  "author": { "@type": "Person", "name": "Mykyta Syvash", "url": "https://mykytasyvash.art", "jobTitle": "Product Designer", "sameAs": ["https://www.linkedin.com/in/mykytasyvash/"] }
+}
+</script>
+<script>try { var t = localStorage.getItem('underdraw-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="./site.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="row">
+    <a class="brand" href="#top" aria-label="Underdraw, back to top">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="12" r="7" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width=".6"/><path fill="currentColor" d="M3,3H7V12A3,3 0 0 0 13,12V3H17V19H13V17.07A7,7 0 0 1 3,12Z"/></svg>
+      Underdraw
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#how">How it's drawn</a><a href="#figures">Figures</a><a href="#heroes">Heroes</a><a href="#install">Install</a><a href="#engine">Engine</a><a href="#skill">Skill</a>
+    </nav>
+    <div class="nav-r">
+      <div class="seg" role="group" aria-label="Theme"><button data-theme-btn="dark" aria-pressed="true">Dark</button><button data-theme-btn="light" aria-pressed="false">Light</button></div>
+      <a class="btn ghost sm" data-gh href="https://github.com/mykyta-syvash/underdraw" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="sheet" id="top">
+
+  <section class="hero">
+    <div class="inner">
+      <a class="byline rise" href="https://mykytasyvash.art" target="_blank" rel="noopener">
+        <img src="https://mykytasyvash.art/portrait.jpg" alt="" width="26" height="26" onerror="this.remove()">
+        <span>Designed by <b>Mykyta Syvash</b></span>
+      </a>
+      <h1 class="rise">Figures that show<br>how they're drawn.</h1>
+      <div class="hero-row rise">
+        <p class="lead">Underdraw is 56 animated figures for product sites. Each one keeps its construction in view and measures itself while it moves. <em>React or plain DOM, no dependencies.</em></p>
+        <div class="actions">
+          <button class="cmd" data-copy="npm i underdraw" aria-label="Copy the install command"><span><span class="p">$ </span>npm i underdraw</span><span class="k">Copy</span></button>
+          <a class="btn" href="#figures">Browse the figures</a>
+        </div>
+      </div>
+    </div>
+    <div class="plate">
+      <div id="wordmark"></div>
+      <div class="meta"><span class="label">The name, set in the figures' own construction</span><span class="label">Move across it: weight 100 to 900</span></div>
+    </div>
+  </section>
+
+  <section class="zone" id="how">
+    <div class="inner" style="padding-bottom:0">
+      <div class="head rise">
+        <div><span class="label">01 · How it's drawn</span><h2>Four layers.<br>One drawing.</h2></div>
+        <p>Every figure is built the same way, from the construction up. Scroll to take one apart.</p>
+      </div>
+    </div>
+    <div class="anatomy">
+      <div class="stage" data-step="1"><div id="anatomy"></div></div>
+      <div class="steps">
+        <article class="step" data-step="1"><span class="label">Layer 1</span><h3>Construction</h3><p>Circles, tangents and axes go down first, the way you'd set out a drawing by hand. They stay in the figure: in line colour under the solid, in paper colour across it.</p></article>
+        <article class="step" data-step="2"><span class="label">Layer 2</span><h3>Solid</h3><p>Then the shape itself, in one ink. At rest every figure is a finished icon you can read at a glance, whatever size it sits at on the page.</p></article>
+        <article class="step" data-step="3"><span class="label">Layer 3</span><h3>Measure</h3><p>Dimensions are part of the drawing, and none of them is typed. The engine reads each number off the line it labels, so a label can't drift from the geometry. Hover and the inspector snaps to points and radii.</p></article>
+        <article class="step" data-step="4"><span class="label">Layer 4</span><h3>Gesture</h3><p>Each figure acts out one idea. The lock opens and its height goes from 152 to 174, measured as it moves. Off screen, a figure costs nothing.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="zone">
+    <div class="inner">
+      <div class="head rise">
+        <div><span class="label">02 · Built in</span><h2>Small rules that hold for all 56.</h2></div>
+        <p>None of this is a setting you have to find. It's how the figures are made.</p>
+      </div>
+    </div>
+    <div class="trio">
+      <div class="card rise"><div class="fig" id="f-gauge"></div><div class="txt"><h3>Measured, not typed</h3><p>A label is a template. <code>Ø160</code> reads 160 only while the dial is 160 across. Move the geometry and the number follows it.</p></div></div>
+      <div class="card rise"><div class="fig" id="f-calendar"></div><div class="txt"><h3>Time or pointer</h3><p>A figure can play on its own or hand its timeline to the pointer. The left edge is the start of the gesture and the right edge is its end. Try it here.</p></div></div>
+      <div class="card rise"><div class="fig" id="f-database"></div><div class="txt"><h3>Light and dark</h3><p>Both inks ship in the box and follow your page's theme. This one is always drawn in the other ink, so you see both. Ten CSS variables if your brand needs its own.</p></div></div>
+    </div>
+  </section>
+
+  <section class="zone" id="figures">
+    <div class="inner" style="padding-bottom:40px">
+      <div class="head rise">
+        <div><span class="label">03 · Figures</span><h2>Fifty figures for the pages every product has.</h2></div>
+        <p>Features, SaaS, devtools and empty states. Hover a figure to play it, or switch to pointer and scrub it. Copy the component from its corner.</p>
+      </div>
+    </div>
+    <div class="bar">
+      <div class="tabs" role="group" aria-label="Filter figures" id="filters"></div>
+      <div class="seg" role="group" aria-label="Gesture driven by"><button data-mode="time" aria-pressed="true">Time</button><button data-mode="scrub" aria-pressed="false">Pointer</button></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="zone" id="heroes">
+    <div class="inner" style="padding-bottom:40px">
+      <div class="head rise">
+        <div><span class="label">04 · Heroes</span><h2>Six heroes, run by the pointer.</h2></div>
+        <p>Wide mechanisms for the top of a page. Each one runs by itself and answers the pointer, and every speed and ratio is the real one.</p>
+      </div>
+    </div>
+    <div class="htabs" role="tablist" aria-label="Hero figures" id="htabs"></div>
+    <div class="hstage" id="hstage"></div>
+    <div class="hdesc"><span id="hdesc"></span></div>
+  </section>
+
+  <section class="zone" id="install">
+    <div class="inner" style="padding-bottom:40px">
+      <div class="head rise">
+        <div><span class="label">05 · Install</span><h2>One package.<br>No dependencies.</h2></div>
+        <p>A figure fills its parent's width. Import one or all of them; the ones you don't use stay out of your bundle.</p>
+      </div>
+    </div>
+    <div class="code">
+      <div>
+        <div class="ctabs" role="group" aria-label="Code sample"><button data-code="react" aria-pressed="true">React</button><button data-code="dom" aria-pressed="false">DOM</button><button data-code="cdn" aria-pressed="false">Script tag</button></div>
+<pre id="code-react"><span class="k">npm i</span> underdraw
+
+<span class="k">import</span> { Lock } <span class="k">from</span> <span class="s">'underdraw/react'</span>
+
+<span class="k">export function</span> Security() {
+  <span class="k">return</span> &lt;Lock scrub /&gt;
+}</pre>
+<pre id="code-dom" hidden><span class="k">import</span> { lock } <span class="k">from</span> <span class="s">'underdraw'</span>
+
+<span class="k">const</span> figure = lock(document.querySelector(<span class="s">'#lock'</span>), { play: <span class="s">true</span> })
+
+figure.update({ theme: <span class="s">'dark'</span> })
+figure.destroy()</pre>
+<pre id="code-cdn" hidden>&lt;div id=<span class="s">"gear"</span>&gt;&lt;/div&gt;
+&lt;script src=<span class="s">"https://unpkg.com/underdraw/dist/underdraw.iife.js"</span>&gt;&lt;/script&gt;
+&lt;script&gt;
+  Underdraw.gear(document.getElementById(<span class="s">'gear'</span>), { play: <span class="s">true</span> })
+&lt;/script&gt;</pre>
+      </div>
+      <div>
+        <ul class="opts">
+          <li><code>play</code><span>Runs the gesture on its own while the figure is on screen.</span></li>
+          <li><code>scrub</code><span>Hands the gesture to the pointer, left to right.</span></li>
+          <li><code>theme</code><span><code>auto</code>, <code>light</code> or <code>dark</code>. Auto follows your page.</span></li>
+          <li><code>caption</code><span>The title block with the name and the live readout.</span></li>
+          <li><code>inspect</code><span>The crosshair that snaps to points and radii.</span></li>
+          <li><code>onRead</code><span>Gets the readout each time it changes: <code>"gap 18"</code>, <code>"f/2.8 · Ø118"</code>.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="zone" id="engine">
+    <div class="inner" style="padding-bottom:40px">
+      <div class="head rise">
+        <div><span class="label">06 · Engine</span><h2>Any figure you need,<br>on the same engine.</h2></div>
+        <p>Underdraw is an engine, not only a set. A figure is one function that returns its geometry for a moment of its gesture. The engine does the rest: construction, live dimensions, the inspector, both inks and one shared animation loop. The logotype at the top of this page is a custom figure.</p>
+      </div>
+    </div>
+    <div class="code engine">
+      <div>
+        <div class="ctabs"><span class="label" style="padding:9px 12px">badge.js</span></div>
+<pre><span class="k">import</span> { mount } <span class="k">from</span> <span class="s">'underdraw'</span>
+<span class="k">import</span> { circ, rr } <span class="k">from</span> <span class="s">'underdraw/geometry'</span>
+
+<span class="k">const</span> badge = {
+  id: <span class="s">'badge'</span>, name: <span class="s">'Badge'</span>, kind: <span class="s">'icon'</span>,
+  width: 320, height: 320,
+  <span class="c">// one moment of the gesture: ek goes 0 → 1 on hover</span>
+  make: ({ ek }) => {
+    const r = 56 + 16 * ek
+    return {
+      name: <span class="s">'Badge'</span>, size: <span class="s">`R${Math.round(r)}`</span>,
+      fills: [circ([160, 160], r)],
+      holes: [rr(132, 154, 56, 12, 6)],
+      circles: [{ c: [160, 160], r: 72, n: <span class="s">'Reach'</span>, s: <span class="s">'dash'</span> }],
+      lines: [{ a: [64, 160], b: [256, 160], s: <span class="s">'axis'</span> }],
+      <span class="c">// the engine prints the real radius over 'R56'</span>
+      dims: [{ t: <span class="s">'r'</span>, c: [160, 160], r, a: -45, label: <span class="s">'R56'</span> }],
+      points: [{ p: [160, 160], n: <span class="s">'Centre'</span> }],
+    }
+  },
+}
+
+mount(document.querySelector(<span class="s">'#badge'</span>), badge)</pre>
+      </div>
+      <div class="live">
+        <div id="f-badge"></div>
+        <ul class="opts">
+          <li><code>you write</code><span>The geometry: solids, holes, construction, dimensions, named points.</span></li>
+          <li><code>it draws</code><span>Layers, draw-in, measured labels, inspector, themes, pointer and scrub.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="zone" id="skill">
+    <div class="inner" style="padding-bottom:40px">
+      <div class="head rise">
+        <div><span class="label">07 · Skill</span><h2>Or let an agent draw it.</h2></div>
+        <p>The Underdraw skill teaches a coding agent the rules I drew by. Describe an idea and it draws a new figure on the same engine, then checks it with the same audit.</p>
+      </div>
+    </div>
+    <div class="skill">
+      <div class="term" aria-label="Terminal example">
+        <div><span class="p">$ </span>npx skills add mykyta-syvash/underdraw</div>
+        <div><span class="p">$ </span>/underdraw a sales funnel</div>
+        <div class="o">&nbsp; three concepts, you pick one</div>
+        <div class="o">&nbsp; drawing funnel.js on the 320 grid</div>
+        <div class="o">&nbsp; audit · 3 dimensions, all measured, none on the solid</div>
+        <div>&nbsp; underdraw-funnel.html</div>
+      </div>
+      <ol class="rules">
+        <li><span><b>Complete at rest.</b> Before anything moves, it's a finished icon.</span></li>
+        <li><span><b>One gesture.</b> The motion tells one story, and the readout names it.</span></li>
+        <li><span><b>Construction stays.</b> Under the solid in line colour, across it in paper.</span></li>
+        <li><span><b>Numbers are measured.</b> Three or four dimensions, each on real geometry.</span></li>
+        <li><span><b>Labels stay clear.</b> Off the solid, inside the sheet, apart from each other.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="zone" id="story">
+    <div class="story">
+      <div class="txt rise">
+        <span class="label">08 · Why I drew these</span>
+        <p style="margin-top:22px">I'm a product designer. The product sites I keep going back to are devtools: Modal, Linear, Vercel, GitHub. They explain themselves with drawings that are precise and honest. Thin rules, real numbers, nothing added for decoration.</p>
+        <p>Most teams can't commission that kind of illustration for every feature, empty state and pricing page. So I drew a set anyone can use. Every figure is set out on a 320 grid, the way I'd draw it on paper, and I left the construction in because it's the part I like most.</p>
+        <div class="sig">
+          <img src="https://mykytasyvash.art/portrait.jpg" alt="Mykyta Syvash" width="44" height="44" onerror="this.remove()">
+          <div><b>Mykyta Syvash</b><span>Product designer</span></div>
+        </div>
+      </div>
+      <div class="stamp" aria-label="Title block">
+        <div class="wide field" aria-hidden="true">
+          <svg viewBox="0 0 240 200">
+            <g class="mk-con"><line x1="20" y1="150" x2="220" y2="150" stroke-dasharray="10 3 2 3"/><line x1="20" y1="78" x2="220" y2="78" stroke-dasharray="2 3"/><line x1="120" y1="20" x2="120" y2="180" stroke-dasharray="10 3 2 3"/><circle cx="120" cy="114" r="36"/><circle cx="120" cy="114" r="19" stroke-dasharray="2 3"/></g>
+            <path class="mk-ink" d="M84,78H101V114A19,19 0 0 0 139,114V78H156V150H139V138.6A36,36 0 0 1 84,114Z"/>
+            <g class="mk-dim"><line x1="58" y1="78" x2="58" y2="150"/><path d="M55,81 L61,75 M55,153 L61,147"/><text x="52" y="117" transform="rotate(-90 52 117)">72</text><line x1="84" y1="58" x2="101" y2="58"/><path d="M81,61 L87,55 M98,61 L104,55"/><text x="92.5" y="52" text-anchor="middle">17</text></g>
+          </svg>
+        </div>
+        <div class="wide big"><span class="label">Title</span><div class="v">Underdraw</div></div>
+        <div><span class="label">Designed by</span><a class="v" href="https://mykytasyvash.art" target="_blank" rel="noopener">Mykyta Syvash</a></div>
+        <div><span class="label">Role</span><div class="v">Product designer</div></div>
+        <div><span class="label">Figures</span><div class="v">56, six of them heroes</div></div>
+        <div><span class="label">Checked</span><div class="v">Every number measured</div></div>
+        <div><span class="label">Grid</span><div class="v">320, heroes 960 × 400</div></div>
+        <div><span class="label">Licence</span><div class="v">MIT, free</div></div>
+        <div><span class="label">Contact</span><a class="v" href="https://www.linkedin.com/in/mykytasyvash/" target="_blank" rel="noopener">LinkedIn</a></div>
+        <div><span class="label">Sheet</span><div class="v">1 of 1 · Nov 2026</div></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="sheet">
+  <div class="row label"><span>© 2026 Mykyta Syvash · MIT</span><a href="https://mykytasyvash.art">mykytasyvash.art</a></div>
+</footer>
+
+<script type="module" src="./site.js"></script>
+</body>
+</html>

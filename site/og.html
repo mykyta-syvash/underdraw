@@ -1,0 +1,12 @@
+<!doctype html>
+<html data-theme="dark"><head><meta charset="utf-8"><link rel="stylesheet" href="./site.css">
+<style>body{width:1200px;height:630px;overflow:hidden;display:flex;flex-direction:column}#w{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}.t{display:flex;justify-content:space-between;align-items:end;padding:44px 56px 36px}.t h1{margin:0;font-size:60px}.b{display:flex;justify-content:space-between;padding:22px 56px}</style></head>
+<body>
+<div class="t"><h1>Figures that show<br>how they're drawn.</h1><span class="label">56 figures · React and DOM · MIT</span></div>
+<div id="w"></div>
+<div class="b"><span class="label"><b>Underdraw</b></span><span class="label">Designed by <b>Mykyta Syvash</b></span></div>
+<script type="module">
+import { mount } from '../src/index.js'; import wm from './wordmark.js';
+const h = mount(document.getElementById('w'), wm, { intro: false, caption: false, inspect: false });
+const st = h.__state; st.draw(st.make({ k: 0, ek: 0, phase: 0, t: 0, dt: 0, mem: {} }));
+</script></body></html>

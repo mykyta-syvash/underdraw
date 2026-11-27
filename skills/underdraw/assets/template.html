@@ -1,0 +1,53 @@
+<!doctype html>
+<!--
+  One Underdraw figure, in one file that opens from disk.
+  Fill the two marked spots, save as underdraw-<id>.html:
+    1. replace the UNDERDRAW comment with the whole of assets/underdraw.iife.js
+    2. replace the FIGURE comment with the figure definition (const figure = { ... })
+  Open with #check to get the audit as JSON in <pre id="audit">.
+-->
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Underdraw figure</title>
+<style>
+:root{--bg:#0a0a0b;--rule:#1d1d20;--text:#d9d9d6;--soft:#6e6e75;color-scheme:dark}
+[data-theme="light"]{--bg:#fafaf8;--rule:#e6e6e2;--text:#1d1d1f;--soft:#8e8e89;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:11px/1.4 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.04em;padding:32px 16px;transition:background .3s}
+.top{width:min(720px,100%);margin:0 auto 14px;display:flex;justify-content:space-between;gap:12px;text-transform:uppercase;color:var(--soft)}
+.ctrls{display:flex;gap:8px}
+.switch{display:flex;gap:2px;border:1px solid var(--rule);padding:2px}
+.switch button{all:unset;cursor:pointer;padding:4px 10px;color:var(--soft)}
+.switch button[aria-pressed="true"]{background:var(--rule);color:var(--text)}
+#figure{width:min(720px,100%);margin:0 auto;border:1px solid var(--rule)}
+#figure.wide{width:min(1200px,100%)}
+pre{white-space:pre-wrap;width:min(720px,100%);margin:14px auto 0;color:var(--soft)}
+</style>
+<script>/*__UNDERDRAW__*/</script>
+</head>
+<body>
+<div class="top">
+  <span>Underdraw · drawn to the rules of Mykyta Syvash's set</span>
+  <div class="ctrls">
+    <div class="switch" id="mode"><button data-m="time" aria-pressed="true">Time</button><button data-m="scrub" aria-pressed="false">Pointer</button><button data-m="play" aria-pressed="false">Play</button></div>
+    <div class="switch" id="theme"><button data-t="dark" aria-pressed="true">Dark</button><button data-t="light" aria-pressed="false">Light</button></div>
+  </div>
+</div>
+<div id="figure"></div>
+<script>
+/*__FIGURE__*/
+
+const { mount, audit } = Underdraw;
+const host = document.getElementById('figure');
+if (figure.kind === 'hero') host.classList.add('wide');
+const check = location.hash === '#check';
+const handle = mount(host, figure, { intro: !check, play: figure.kind === 'hero' });
+const press = (box, b) => box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+document.querySelectorAll('#theme button').forEach(b => b.onclick = () => { document.documentElement.dataset.theme = b.dataset.t; press(b.parentNode, b); });
+document.querySelectorAll('#mode button').forEach(b => b.onclick = () => { handle.update({ scrub: b.dataset.m === 'scrub', play: b.dataset.m === 'play' || figure.kind === 'hero' }); press(b.parentNode, b); });
+if (check) setTimeout(() => { const pre = document.createElement('pre'); pre.id = 'audit'; pre.textContent = JSON.stringify(audit(handle), null, 1); document.body.appendChild(pre); }, 60);
+</script>
+</body>
+</html>
