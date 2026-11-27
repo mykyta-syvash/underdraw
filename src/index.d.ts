@@ -23,7 +23,7 @@ export interface FigureOptions {
 }
 
 export interface FigureHandle {
-  /** Changes options on the running figure. A key set to undefined goes back to its default; a key left out stays. */
+  /** Applies new options to the running figure. Passing undefined restores a default; omitted keys keep their value. */
   update(options: FigureOptions): FigureHandle;
   /** Removes everything the figure added. */
   destroy(): void;

@@ -1,11 +1,29 @@
-# underdraw
+<p align="center">
+  <img src=".github/hero.gif" width="880" alt="The Underdraw logotype and four figures drawing themselves: construction lines first, then the solid shapes, then live dimensions">
+</p>
 
-Fifty-six drafting figures for product sites. Each one keeps its construction in view and measures itself as it moves. For React and for anything with a DOM. Designed by [Mykyta Syvash](https://mykytasyvash.art).
+<h1 align="center">Underdraw</h1>
 
-[![npm](https://img.shields.io/npm/v/underdraw)](https://www.npmjs.com/package/underdraw)
-[![license](https://img.shields.io/badge/license-MIT-black)](./LICENSE)
+<p align="center">
+  Animated drafting figures for product pages, designed by <a href="https://mykytasyvash.art">Mykyta Syvash</a>.<br>
+  The construction stays visible, and every number on a figure is measured, never typed.
+</p>
 
-Live, with every figure and a theme switch: **[mykytasyvash.art/underdraw](https://mykytasyvash.art/underdraw)**
+<p align="center">
+  <a href="https://mykytasyvash.art/underdraw"><strong>See all 56 live</strong></a> ·
+  <a href="https://www.npmjs.com/package/underdraw">npm</a> ·
+  MIT
+</p>
+
+---
+
+## The idea
+
+A technical drawing earns trust because its numbers are real. Underdraw applies that to product illustration. Each figure is built the way a draftsman sets one out: circles, tangents and axes first, then the solid, then the dimensions. All three layers stay on screen.
+
+- **Measured, not typed.** A dimension's label is a template. On every frame the engine replaces the number with the length, radius or angle the dimension actually spans, so `Ø140` can only read 140 while the circle is 140 across.
+- **Finished at rest.** Without any motion, every figure is a complete icon. Hover adds one idea: a lock opens, a funnel lets dots through, a gear train speeds up at its real ratios.
+- **Checked in a browser.** `npm run audit` confirms that every dimension starts and ends on real geometry and that no label sits on the solid shape.
 
 ## Install
 
@@ -13,11 +31,11 @@ Live, with every figure and a theme switch: **[mykytasyvash.art/underdraw](https
 npm i underdraw
 ```
 
-No dependencies. ESM. React 18 or later is an optional peer, needed only by `underdraw/react`.
+The package has no dependencies. React 18+ is needed only for `underdraw/react`.
 
-## Use
+## Quick start
 
-### React
+**React**
 
 ```tsx
 import { Lock } from "underdraw/react";
@@ -27,22 +45,17 @@ export function Security() {
 }
 ```
 
-A figure fills its parent's width, square for the fifty icons and 12:5 for the six heroes. The entry is a client module, so a Server Component can render it without a `"use client"` of its own. Every component takes the options below plus any `<div>` attribute, and forwards its ref to the `<div>`. On the server it renders the empty box, so nothing shifts when the figure draws.
+**Any page**
 
-### Anything else
-
-```ts
+```js
 import { lock } from "underdraw";
 
-const figure = lock(document.getElementById("lock")!, { play: true });
-
+const figure = lock(document.querySelector("#lock"), { play: true });
 figure.update({ theme: "dark" });
 figure.destroy();
 ```
 
-`update` changes options on the running figure; `destroy` removes what the figure added. That's the shape of a Svelte action, so `use:lock={{ scrub: true }}` works as it is.
-
-### A script tag
+**No build step**
 
 ```html
 <div id="gear"></div>
@@ -50,133 +63,108 @@ figure.destroy();
 <script>Underdraw.gear(document.getElementById("gear"), { play: true });</script>
 ```
 
+A figure takes the full width of its container: square for icons, 12:5 for heroes. During server rendering the React components output a placeholder of the right size, and the drawing starts in the browser.
+
 ## Options
 
-Every figure takes the same options, all optional.
+| Option | Default | What it does |
+| --- | --- | --- |
+| `play` | `false` | The gesture runs by itself while the figure is visible. Heroes run their mechanism. |
+| `scrub` | `false` | The pointer drives the gesture: left edge is the start, right edge the end. |
+| `theme` | `"auto"` | `"light"`, `"dark"`, or `"auto"`, which reads a `dark`/`light` class or `data-theme` on an ancestor, then the page's colour scheme. |
+| `caption` | `true` | The title block: name on the left, live readout on the right. |
+| `inspect` | `true` | A crosshair that snaps to named points and to construction circles. |
+| `intro` | `true` | Draws the construction in when the figure first appears. |
+| `demo` | `true` | After the intro, plays the gesture once. Set `false` in grids. |
+| `label` | description | The accessible name (`aria-label` works too in React). |
+| `title` | figure name | Replaces the name in the title block. |
+| `onRead` | | Called with the readout whenever it changes, for example `"gap 18"`. |
 
-| Option | Type | Default | |
-| --- | --- | --- | --- |
-| `play` | `boolean` | `false` | Runs the gesture on its own, in a loop, while the figure is on screen. Heroes run their mechanism. |
-| `scrub` | `boolean` | `false` | Hands the gesture to the pointer: the left edge is the start, the right edge is the end. |
-| `theme` | `"auto" \| "light" \| "dark"` | `"auto"` | `"auto"` follows the page: an ancestor with class `dark` or `light` or a `data-theme`, then the page's `color-scheme`. |
-| `caption` | `boolean` | `true` | The title block: the name on the left, the live readout on the right. |
-| `inspect` | `boolean` | `true` | A crosshair that snaps to named points and to construction circles, with their radius. |
-| `intro` | `boolean` | `true` | Draws the construction in the first time the figure scrolls into view. |
-| `demo` | `boolean` | `true` | With `intro`, plays the gesture once after the draw-in. Turn it off for grids, where many figures appear at once. |
-| `label` | `string` | a description in English | The accessible name. In React, `aria-label` does the same. |
-| `title` | `string` | the figure's name | Replaces the name in the title block. |
-| `onRead` | `(text: string) => void` | | The readout, each time it changes: `"120 × 174"`, `"gap 18"`, `"f/2.8 · Ø118"`. |
+`figure.update()` takes the same keys. Passing `undefined` restores a default.
 
-In `update`, a key set to `undefined` goes back to its default, and a key left out stays as it is.
+## Figures
 
-## Every number is measured
-
-Dimensions on a figure are templates. When the engine draws `{ t: "h", x1: 90, x2: 230, label: "Ø140" }` it replaces the number with the distance it actually spans, so a label can't drift from the geometry, and it re-measures on every frame while the figure moves. `npm run audit` goes further: in a real browser it checks that every dimension starts and ends on an edge of the figure or on its construction, and that no label sits on the solid.
-
-## The figures
-
-**Heroes**, 960 × 400, steered by the pointer:
-
-| Function | Component | What it is | The gesture |
-| --- | --- | --- | --- |
-| `drive` | `Drive` | A train of four spur gears, Z12 to Z10. | The pointer sets the speed; each rpm follows the tooth counts. |
-| `aperture` | `Aperture` | A seven-blade iris beside an f-stop scale. | The pointer picks a stop, f/1.4 to f/16; the opening is measured. |
-| `tape` | `Tape` | A clear cassette whose packs keep their area as they wind. | The pointer shuttles the tape; the counter and pack radii follow. |
-| `engine` | `Engine` | A horizontal steam engine with its flywheel. | The pointer sets the rpm; stroke and rod length stay true. |
-| `planetary` | `Planetary` | Sun Z12, three planets, ring Z36. | The pointer drives the sun; the carrier turns at a true 4:1. |
-| `rack` | `Rack` | A rack and pinion over a scale. | The pointer moves the carriage; the pinion rolls without slipping. |
+**Heroes** (960 × 400, steered by the pointer): `drive`, `aperture`, `tape`, `engine`, `planetary`, `rack`.
 
 **Features**: `upload`, `lock`, `pin`, `gear`, `message`, `search`, `gauge`, `sync`, `plug`, `chart`, `spark`, `clock`, `card`, `bell`, `globe`, `database`, `cursor`, `page`.
 
 **SaaS**: `shield`, `users`, `workflow`, `toggle`, `calendar`, `donut`, `key`, `bolt`, `funnel`, `code`, `rocket`, `receipt`, `agent`, `trend`, `layers`, `video`, `puzzle`, `support`.
 
-**Devtools and infrastructure**: `laptop`, `phone`, `terminal`, `server`, `branch`, `hub`.
+**Devtools**: `laptop`, `phone`, `terminal`, `server`, `branch`, `hub`.
 
 **Empty states**: `mail`, `hourglass`, `signal`, `folder`, `compass`, `check`, `warning`, `muted`.
 
-Each icon is a function of the same name and a component in PascalCase (`hourglass` and `Hourglass`). At rest every one is a finished icon; on hover it acts out one idea, and its readout says what changed. The full list with each gesture is in [`src/index.d.ts`](./src/index.d.ts) and on the site.
+Functions use the lower-case name, components the capitalised one (`hourglass`, `<Hourglass />`). What each figure shows and does is listed in [`src/index.d.ts`](./src/index.d.ts).
 
-## Theme
+## Colours
 
-The figures read these custom properties, set on the figure or on anything above it:
+| Variable | Used for |
+| --- | --- |
+| `--underdraw-paper` | the sheet; holes are painted in it, so match it to your background |
+| `--underdraw-ink` | the solid shapes |
+| `--underdraw-line` | construction lines |
+| `--underdraw-dim` / `--underdraw-dim-hot` | dimension lines, and their labels |
+| `--underdraw-text` / `--underdraw-soft` | the title and the readout |
+| `--underdraw-select` | the inspector |
+| `--underdraw-font` | all labels |
 
-```css
-.figures {
-  --underdraw-paper: #0a0a0b;  /* the sheet, and the colour holes are cut in */
-  --underdraw-ink: #ececea;    /* the solid */
-  --underdraw-line: #33333a;   /* construction */
-  --underdraw-dim: #4a4a51;    /* dimension lines */
-  --underdraw-dim-hot: #8d8d95;/* dimension labels, and lines on hover */
-  --underdraw-text: #d9d9d6;   /* the title */
-  --underdraw-soft: #6e6e75;   /* the readout */
-  --underdraw-select: #0d99ff; /* the inspector */
-  --underdraw-font: ui-monospace, monospace;
-}
-```
+Built-in light and dark palettes apply when these are unset. Underdraw's own selectors are wrapped in `:where()`, so your CSS overrides them as written.
 
-`--underdraw-paper` is the one to get right: holes are painted in it, so on a background that isn't `#fafaf8` or `#0a0a0b`, set it to your background. The styles have no specificity, so any rule of yours wins without `!important`.
+## Draw your own figure
 
-## Your own figures
-
-Underdraw is an engine as much as a set. A figure is one function that returns its geometry for a moment of its gesture; the engine draws the five layers, the construction above and below the solid, the measured dimensions, the inspector, both themes and the pointer, and runs every figure on the page from one animation loop.
+The 56 figures run on a public engine. A figure is a single `make(state)` function that returns its geometry for one moment of its gesture. The engine handles the layers, the draw-in, measuring the labels, the inspector, the themes and the pointer.
 
 ```js
 import { mount } from "underdraw";
-import { circ, rr } from "underdraw/geometry";
+import { rr, circ } from "underdraw/geometry";
 
-const badge = {
-  id: "badge", name: "Badge", kind: "icon", width: 320, height: 320,
-  make: ({ ek }) => ({
-    name: "Badge", size: `R${Math.round(56 + 16 * ek)}`,
-    fills: [circ([160, 160], 56 + 16 * ek)],
-    holes: [rr(132, 154, 56, 12, 6)],
-    circles: [{ c: [160, 160], r: 72, n: "Reach", s: "dash" }],
-    lines: [{ a: [64, 160], b: [256, 160], s: "axis" }],
-    dims: [{ t: "r", c: [160, 160], r: 56 + 16 * ek, a: -45, label: "R56" }],
-    points: [{ p: [160, 160], n: "Centre" }],
-  }),
+const toggle = {
+  id: "switch", name: "Switch", kind: "icon", width: 320, height: 320,
+  make: ({ ek }) => {
+    const x = 112 + 96 * ek; // ek goes 0 → 1 on hover
+    return {
+      name: "Switch", size: ek > 0.5 ? "on" : "off",
+      fills: [rr(80, 128, 160, 64, 32)],
+      holes: [circ([x, 160], 24)],
+      circles: [{ c: [112, 160], r: 32, n: "End", s: "dash" }, { c: [208, 160], r: 32, n: "End", s: "dash" }],
+      lines: [{ a: [64, 160], b: [256, 160], s: "axis" }],
+      dims: [{ t: "h", x1: 80, x2: 240, y: 104, label: "160" }],
+      points: [{ p: [x, 160], n: "Knob" }],
+    };
+  },
 };
 
-mount(document.getElementById("badge"), badge);
+mount(document.querySelector("#switch"), toggle);
 ```
 
-In React, `<Figure figure={badge} />`. The `make` state, the frame it returns and the geometry helpers are typed in [`src/index.d.ts`](./src/index.d.ts) and [`src/geometry.d.ts`](./src/geometry.d.ts). The logotype on the site is a figure like this one.
+In React: `<Figure figure={toggle} />`. Run `audit(handle)` in the browser to check a figure of your own against the same rules. The logotype on the website is built this way.
 
-## Draw one with an agent
-
-`underdraw` is also a skill for coding agents. Describe an idea and it draws a new figure to the same rules, on the same engine, and checks it with the same audit before it hands it over.
+## Agent skill
 
 ```sh
 npx skills add mykyta-syvash/underdraw
 ```
 
-```
-/underdraw a sales funnel
-```
+Then, in Claude Code, Cursor, Codex or any agent that reads skills: `/underdraw a sales funnel`. The skill proposes a few concepts, draws the one you choose to the rules of the set, audits it, and returns a single HTML file that works offline.
 
-It offers two or three concepts, draws the one you pick and returns `underdraw-<name>.html`: one file that opens from disk. It runs on any agent that reads skills: Claude Code, Cursor, Codex and others.
+## Behaviour
 
-## Notes
+- One shared animation loop for the whole page; figures off screen or at rest cost nothing.
+- With reduced motion, nothing plays or transitions on its own; scrub and the inspector still respond.
+- Each figure is an image with a text description.
+- Works inside shadow roots.
 
-- **Accessibility.** A figure is an image with a description, which you can replace with `label`.
-- **Reduced motion.** With `prefers-reduced-motion`, nothing plays on its own, hovering doesn't start a gesture and nothing transitions. Scrub and the inspector still work, because the pointer drives them directly.
-- **Performance.** Every figure on a page shares one `requestAnimationFrame` loop. A figure off screen or at rest does no work, and the loop stops when nothing moves.
-- **Server rendering.** The functions need a DOM: call them in an effect, in `onMount` or in a script after the element.
-- **Shadow DOM.** A figure mounted inside a shadow root styles itself there.
-
-## Develop
+## Development
 
 ```sh
-npm test          # every figure, in seven poses: geometry is finite, numbers match
-npm run lab       # the lab at http://127.0.0.1:5195/lab/
-npm run audit     # truth and layout checks in headless Chrome
-npm run build     # dist/underdraw.js and dist/underdraw.iife.js
+npm test        # every figure in several poses: valid geometry, honest labels
+npm run lab     # all figures at http://127.0.0.1:5195/lab/
+npm run audit   # the browser checks, in headless Chrome
+npm run build   # dist/underdraw.js and dist/underdraw.iife.js
 ```
 
-## Why
+## Background
 
-I'm a product designer. The product sites I keep going back to are devtools like Modal, Linear, Vercel and GitHub, and they explain themselves with drawings that are precise and honest. Most teams can't commission that kind of illustration for every feature, empty state and pricing page, so I drew a set anyone can use. The construction is left in on purpose.
-
-## License
+I'm a product designer. The product sites I return to most are devtools like Modal, Linear, Vercel and GitHub, and they explain themselves with exact drawings. Most teams can't commission that for every page, so I drew a set anyone can use, and left the construction in on purpose.
 
 MIT © [Mykyta Syvash](https://mykytasyvash.art)

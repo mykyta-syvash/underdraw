@@ -15,7 +15,7 @@ const el = (tag, attrs, parent) => {
   return e;
 };
 
-/* Styles have no specificity (every selector sits in :where), so any rule of yours wins. */
+/* Every selector is wrapped in :where(), which keeps its weight at zero: page CSS overrides it as written. */
 export const CSS = `
 :where(.ud-root){display:block;position:relative;width:100%;background:var(--ud-paper);
 --ud-paper:var(--underdraw-paper,#fafaf8);--ud-ink:var(--underdraw-ink,#121214);--ud-line:var(--underdraw-line,#d3d3ce);--ud-line-hot:var(--underdraw-line-hot,#a5a5a0);
@@ -263,7 +263,7 @@ function intro(st) {
 export const DEFAULTS = Object.freeze({ play: false, scrub: false, theme: 'auto', caption: true, inspect: true, intro: true, demo: true, label: undefined, title: undefined, onRead: undefined });
 
 export function mount(host, def, options = {}) {
-  if (typeof document === 'undefined' || !host || !host.appendChild) throw new TypeError('underdraw: mount() needs a DOM element. Call it in an effect, in onMount, or in a script after the element.');
+  if (typeof document === 'undefined' || !host || !host.appendChild) throw new TypeError('underdraw: mount() runs in the browser and needs an element to draw into.');
   if (!def || typeof def.make !== 'function') throw new TypeError('underdraw: mount() needs a figure definition with a make(state) function.');
   watch();
   injectStyles(host);
@@ -355,7 +355,7 @@ export function mount(host, def, options = {}) {
   io.observe(svg);
 
   const handle = {
-    /** Change options on the running figure. A key set to undefined goes back to its default. */
+    /** Applies new options. Passing undefined restores a default. */
     update(next = {}) {
       for (const k in next) o[k] = next[k] === undefined ? DEFAULTS[k] : next[k];
       describe();

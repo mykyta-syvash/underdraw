@@ -2,8 +2,8 @@
 /*
  * React components for every figure. Each renders a <div> that fills its parent's width at the
  * figure's aspect ratio (1:1, or 12:5 for heroes), takes the figure options plus any <div>
- * attribute, and forwards its ref to the <div>. On the server it renders the empty box, so
- * nothing shifts when the figure draws.
+ * attribute; a ref points at that <div>. Server rendering outputs a placeholder of the right
+ * size, and the drawing starts once the component mounts in the browser.
  */
 import { createElement, forwardRef, useEffect, useRef } from 'react';
 import { mount, figures } from './index.js';
