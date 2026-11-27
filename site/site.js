@@ -194,7 +194,8 @@ const toggle = {
     };
   },
 };
-mount($('#f-switch'), toggle, { title: 'switch.js', play: true });
+// hover flips it; on first sight it flips once by itself
+mount($('#f-switch'), toggle, { title: 'switch.js' });
 
 /* 05 · Install */
 $$('[data-code]').forEach(b => b.addEventListener('click', () => {
