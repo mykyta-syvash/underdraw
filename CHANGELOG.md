@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- A new README, built around the idea, with a hero animation.
+- Clearer comments and error messages. No changes to the figures or the API.
+
 ## 0.1.1
 
 - `demo` option: with `intro`, play the gesture once after the draw-in (default `true`); turn it off for grids.
