@@ -36,7 +36,25 @@ async function copy(text, el, done = 'Copied') {
 $$('[data-copy]').forEach(b => b.addEventListener('click', () => copy(b.dataset.copy, b)));
 
 /* Hero: the wordmark is a custom figure on the public API. */
-mount($('#wordmark'), wordmark, { play: true, title: 'Fig. 00 · Logotype' });
+const wm = mount($('#wordmark'), wordmark, { title: 'Fig. 00 · Logotype' });
+// The logotype draws in at a hairline and settles at its regular weight, once; after that only the pointer moves it.
+{
+  const st = wm.__state, from = 6, to = 17;
+  const paint = t => { st.mem.t = t; st.draw(st.make({ k: 0, ek: 0, phase: 0, t: 0, dt: 0, mem: st.mem })); };
+  paint(from);
+  const grow = () => {
+    let t0 = 0;
+    const tick = now => {
+      t0 = t0 || now;
+      const u = Math.min(1, (now - t0) / 1800), e = u * u * (3 - 2 * u);
+      if (!st.pointer) paint(from + (to - from) * e);
+      if (u < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  if (STILL || matchMedia('(prefers-reduced-motion: reduce)').matches) paint(to);
+  else new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); setTimeout(grow, 700); } }, { threshold: .4 }).observe(wm.element);
+}
 
 /* 01 · How it's drawn: one figure taken apart by scroll. */
 const stage = $('.anatomy .stage');
@@ -78,13 +96,14 @@ inverse = database($('#f-database'), { play: true, title: 'Fig. 04 · Database',
 
 /* 03 · Figures */
 const icons = figures.filter(f => f.kind === 'icon');
-const groups = [['All', icons], ['Features', icons.slice(0, 18)], ['SaaS', icons.slice(18, 36)], ['Devtools', icons.slice(36, 42)], ['Empty states', icons.slice(42)]];
+const featured = ['lock', 'gear', 'funnel', 'gauge', 'bolt', 'cursor', 'calendar', 'donut', 'rocket', 'laptop', 'hourglass', 'compass'].map(id => icons.find(f => f.id === id));
+const groups = [['Featured', featured], ['All', icons], ['Features', icons.slice(0, 18)], ['SaaS', icons.slice(18, 36)], ['Devtools', icons.slice(36, 42)], ['Empty states', icons.slice(42)]];
 const grid = $('#grid'), cells = new Map(), handles = [];
 icons.forEach((def, i) => {
   const cell = document.createElement('div');
   cell.className = 'cell';
   grid.appendChild(cell);
-  handles.push(mount(cell, def, { title: `${String(i + 1).padStart(2, '0')} ${def.name}` }));
+  handles.push(mount(cell, def, { title: `${String(i + 1).padStart(2, '0')} ${def.name}`, demo: false }));
   const b = document.createElement('button');
   b.className = 'copy';
   b.textContent = `<${pascal(def.id)} />`;
@@ -103,17 +122,22 @@ groups.forEach(([name, list], gi) => {
   const b = document.createElement('button');
   b.innerHTML = `${name}<sup>${list.length}</sup>`;
   b.setAttribute('aria-pressed', String(gi === 0));
-  b.addEventListener('click', () => {
+  const pick = () => {
     $$('button', filters).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
     const keep = new Set(list);
     cells.forEach((cell, def) => { cell.hidden = !keep.has(def); });
-    // the tile fills whatever the last row leaves empty
-    const empty = (4 - (list.length % 4)) % 4;
-    more.hidden = empty === 0 && list.length !== icons.length;
-    more.style.gridColumn = `span ${empty || 4}`;
-  });
+    // featured figures come in their own order; the tile fills whatever the last row leaves empty
+    list.forEach(def => grid.insertBefore(cells.get(def), more));
+    const empty = (3 - (list.length % 3)) % 3;
+    more.hidden = empty === 0;
+    more.style.gridColumn = `span ${empty || 1}`;
+    $('#showall').hidden = name !== 'Featured';
+  };
+  b.addEventListener('click', pick);
+  if (gi === 0) setTimeout(pick);
   filters.appendChild(b);
 });
+$('#showall').addEventListener('click', () => $$('button', filters)[1].click());
 $$('[data-mode]').forEach(b => b.addEventListener('click', () => {
   const scrub = b.dataset.mode === 'scrub';
   $$('[data-mode]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
@@ -154,29 +178,39 @@ htabs.addEventListener('keydown', e => {
 });
 show(0);
 
-/* 06 · Engine: the badge on the page is exactly the code beside it. */
-const badge = {
-  id: 'badge', name: 'Badge', kind: 'icon', width: 320, height: 320,
+/* 06 · Engine: the switch on the page is exactly the code beside it. */
+const toggle = {
+  id: 'switch', name: 'Switch', kind: 'icon', width: 320, height: 320,
   make: ({ ek }) => {
-    const r = 56 + 16 * ek;
+    const x = 112 + 96 * ek;
     return {
-      name: 'Badge', size: `R${Math.round(r)}`,
-      fills: [circ([160, 160], r)],
-      holes: [rr(132, 154, 56, 12, 6)],
-      circles: [{ c: [160, 160], r: 72, n: 'Reach', s: 'dash' }],
+      name: 'Switch', size: ek > .5 ? 'on' : 'off',
+      fills: [rr(80, 128, 160, 64, 32)],
+      holes: [circ([x, 160], 24)],
+      circles: [{ c: [112, 160], r: 32, n: 'End', s: 'dash' }, { c: [208, 160], r: 32, n: 'End', s: 'dash' }],
       lines: [{ a: [64, 160], b: [256, 160], s: 'axis' }],
-      dims: [{ t: 'r', c: [160, 160], r, a: -45, label: 'R56' }],
-      points: [{ p: [160, 160], n: 'Centre' }],
+      dims: [{ t: 'h', x1: 112, x2: x, y: 226, label: ek > .1 ? '96' : '' }, { t: 'h', x1: 80, x2: 240, y: 104, label: '160' }],
+      points: [{ p: [x, 160], n: 'Knob' }],
     };
   },
 };
-mount($('#f-badge'), badge, { title: 'badge.js' });
+mount($('#f-switch'), toggle, { title: 'switch.js', play: true });
 
 /* 05 · Install */
 $$('[data-code]').forEach(b => b.addEventListener('click', () => {
   $$('[data-code]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
   ['react', 'dom', 'cdn'].forEach(k => { $('#code-' + k).hidden = k !== b.dataset.code; });
 }));
+
+/* The page measures itself: each section's real height, in the margin. */
+$$('[data-dim]').forEach(sec => {
+  const d = document.createElement('div'), label = document.createElement('span');
+  d.className = 'zdim';
+  d.setAttribute('aria-hidden', 'true');
+  d.appendChild(label);
+  sec.appendChild(d);
+  new ResizeObserver(() => { label.textContent = String(Math.round(sec.getBoundingClientRect().height)); }).observe(sec);
+});
 
 /* Reveal once */
 const rise = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rise.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });

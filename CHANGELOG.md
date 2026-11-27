@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- `demo` option: with `intro`, play the gesture once after the draw-in (default `true`); turn it off for grids.
+
 ## 0.1.0
 
 The first release: 56 figures designed by Mykyta Syvash, 50 icons and 6 heroes, on one engine.

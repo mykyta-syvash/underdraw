@@ -12,6 +12,8 @@ export interface FigureOptions {
   inspect?: boolean;
   /** Draws the construction in when the figure first scrolls into view, then plays the gesture once. Default true. */
   intro?: boolean;
+  /** With intro, plays the gesture once after the draw-in. Turn it off for grids, where many figures appear at once. Default true. */
+  demo?: boolean;
   /** The accessible name. Defaults to a description of the figure in English. */
   label?: string;
   /** Replaces the name in the title block. */

@@ -61,7 +61,8 @@ Every figure takes the same options, all optional.
 | `theme` | `"auto" \| "light" \| "dark"` | `"auto"` | `"auto"` follows the page: an ancestor with class `dark` or `light` or a `data-theme`, then the page's `color-scheme`. |
 | `caption` | `boolean` | `true` | The title block: the name on the left, the live readout on the right. |
 | `inspect` | `boolean` | `true` | A crosshair that snaps to named points and to construction circles, with their radius. |
-| `intro` | `boolean` | `true` | Draws the construction in the first time the figure scrolls into view, then plays the gesture once. |
+| `intro` | `boolean` | `true` | Draws the construction in the first time the figure scrolls into view. |
+| `demo` | `boolean` | `true` | With `intro`, plays the gesture once after the draw-in. Turn it off for grids, where many figures appear at once. |
 | `label` | `string` | a description in English | The accessible name. In React, `aria-label` does the same. |
 | `title` | `string` | the figure's name | Replaces the name in the title block. |
 | `onRead` | `(text: string) => void` | | The readout, each time it changes: `"120 × 174"`, `"gap 18"`, `"f/2.8 · Ø118"`. |

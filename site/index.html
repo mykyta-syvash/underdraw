@@ -46,7 +46,7 @@
       Underdraw
     </a>
     <nav class="links" aria-label="Sections">
-      <a href="#how">How it's drawn</a><a href="#figures">Figures</a><a href="#heroes">Heroes</a><a href="#install">Install</a><a href="#engine">Engine</a><a href="#skill">Skill</a>
+      <a href="#heroes">Heroes</a><a href="#how">Anatomy</a><a href="#figures">Figures</a><a href="#install">Install</a><a href="#engine">Engine</a><a href="#process">Process</a>
     </nav>
     <div class="nav-r">
       <div class="seg" role="group" aria-label="Theme"><button data-theme-btn="dark" aria-pressed="true">Dark</button><button data-theme-btn="light" aria-pressed="false">Light</button></div>
@@ -60,7 +60,7 @@
 
 <main class="sheet" id="top">
 
-  <section class="hero">
+  <section class="hero" data-dim>
     <div class="inner">
       <a class="byline rise" href="https://mykytasyvash.art" target="_blank" rel="noopener">
         <img src="https://mykytasyvash.art/portrait.jpg" alt="" width="26" height="26" onerror="this.remove()">
@@ -68,7 +68,7 @@
       </a>
       <h1 class="rise">Figures that show<br>how they're drawn.</h1>
       <div class="hero-row rise">
-        <p class="lead">Underdraw is 56 animated figures for product sites. Each one keeps its construction in view and measures itself while it moves. <em>React or plain DOM, no dependencies.</em></p>
+        <p class="lead">56 animated figures for product sites. Each keeps its construction in view and measures itself as it moves. <em>React or plain DOM, no dependencies.</em></p>
         <div class="actions">
           <button class="cmd" data-copy="npm i underdraw" aria-label="Copy the install command"><span><span class="p">$ </span>npm i underdraw</span><span class="k">Copy</span></button>
           <a class="btn" href="#figures">Browse the figures</a>
@@ -77,61 +77,15 @@
     </div>
     <div class="plate">
       <div id="wordmark"></div>
-      <div class="meta"><span class="label">The name, set in the figures' own construction</span><span class="label">Move across it: weight 100 to 900</span></div>
+      <div class="meta"><span class="label">The name, drawn like the figures</span><span class="label">Pointer: weight 100 to 900</span></div>
     </div>
   </section>
 
-  <section class="zone" id="how">
-    <div class="inner" style="padding-bottom:0">
+  <section class="zone" id="heroes" data-dim>
+    <div class="inner tight">
       <div class="head rise">
-        <div><span class="label">01 · How it's drawn</span><h2>Four layers.<br>One drawing.</h2></div>
-        <p>Every figure is built the same way, from the construction up. Scroll to take one apart.</p>
-      </div>
-    </div>
-    <div class="anatomy">
-      <div class="stage" data-step="1"><div id="anatomy"></div></div>
-      <div class="steps">
-        <article class="step" data-step="1"><span class="label">Layer 1</span><h3>Construction</h3><p>Circles, tangents and axes go down first, the way you'd set out a drawing by hand. They stay in the figure: in line colour under the solid, in paper colour across it.</p></article>
-        <article class="step" data-step="2"><span class="label">Layer 2</span><h3>Solid</h3><p>Then the shape itself, in one ink. At rest every figure is a finished icon you can read at a glance, whatever size it sits at on the page.</p></article>
-        <article class="step" data-step="3"><span class="label">Layer 3</span><h3>Measure</h3><p>Dimensions are part of the drawing, and none of them is typed. The engine reads each number off the line it labels, so a label can't drift from the geometry. Hover and the inspector snaps to points and radii.</p></article>
-        <article class="step" data-step="4"><span class="label">Layer 4</span><h3>Gesture</h3><p>Each figure acts out one idea. The lock opens and its height goes from 152 to 174, measured as it moves. Off screen, a figure costs nothing.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="zone">
-    <div class="inner">
-      <div class="head rise">
-        <div><span class="label">02 · Built in</span><h2>Small rules that hold for all 56.</h2></div>
-        <p>None of this is a setting you have to find. It's how the figures are made.</p>
-      </div>
-    </div>
-    <div class="trio">
-      <div class="card rise"><div class="fig" id="f-gauge"></div><div class="txt"><h3>Measured, not typed</h3><p>A label is a template. <code>Ø160</code> reads 160 only while the dial is 160 across. Move the geometry and the number follows it.</p></div></div>
-      <div class="card rise"><div class="fig" id="f-calendar"></div><div class="txt"><h3>Time or pointer</h3><p>A figure can play on its own or hand its timeline to the pointer. The left edge is the start of the gesture and the right edge is its end. Try it here.</p></div></div>
-      <div class="card rise"><div class="fig" id="f-database"></div><div class="txt"><h3>Light and dark</h3><p>Both inks ship in the box and follow your page's theme. This one is always drawn in the other ink, so you see both. Ten CSS variables if your brand needs its own.</p></div></div>
-    </div>
-  </section>
-
-  <section class="zone" id="figures">
-    <div class="inner" style="padding-bottom:40px">
-      <div class="head rise">
-        <div><span class="label">03 · Figures</span><h2>Fifty figures for the pages every product has.</h2></div>
-        <p>Features, SaaS, devtools and empty states. Hover a figure to play it, or switch to pointer and scrub it. Copy the component from its corner.</p>
-      </div>
-    </div>
-    <div class="bar">
-      <div class="tabs" role="group" aria-label="Filter figures" id="filters"></div>
-      <div class="seg" role="group" aria-label="Gesture driven by"><button data-mode="time" aria-pressed="true">Time</button><button data-mode="scrub" aria-pressed="false">Pointer</button></div>
-    </div>
-    <div class="grid" id="grid"></div>
-  </section>
-
-  <section class="zone" id="heroes">
-    <div class="inner" style="padding-bottom:40px">
-      <div class="head rise">
-        <div><span class="label">04 · Heroes</span><h2>Six heroes, run by the pointer.</h2></div>
-        <p>Wide mechanisms for the top of a page. Each one runs by itself and answers the pointer, and every speed and ratio is the real one.</p>
+        <div><span class="label">01 · Heroes</span><h2>Six machines, run by the pointer.</h2></div>
+        <p>Every speed and ratio is the real one.</p>
       </div>
     </div>
     <div class="htabs" role="tablist" aria-label="Hero figures" id="htabs"></div>
@@ -139,11 +93,57 @@
     <div class="hdesc"><span id="hdesc"></span></div>
   </section>
 
-  <section class="zone" id="install">
-    <div class="inner" style="padding-bottom:40px">
+  <section class="zone" id="how" data-dim>
+    <div class="inner tight">
+      <div class="head rise">
+        <div><span class="label">02 · Anatomy</span><h2>Four layers.<br>One drawing.</h2></div>
+        <p>Scroll to take one apart.</p>
+      </div>
+    </div>
+    <div class="anatomy">
+      <div class="stage" data-step="1"><div id="anatomy"></div></div>
+      <div class="steps">
+        <article class="step" data-step="1"><span class="label">Layer 1</span><h3>Construction</h3><p>Circles, tangents and axes first, the way you'd set out a drawing by hand. They stay visible.</p></article>
+        <article class="step" data-step="2"><span class="label">Layer 2</span><h3>Solid</h3><p>Then the shape, in one ink. At rest it's a finished icon.</p></article>
+        <article class="step" data-step="3"><span class="label">Layer 3</span><h3>Measure</h3><p>Then the dimensions. Every number is read off the line it labels, and the inspector snaps to it.</p></article>
+        <article class="step" data-step="4"><span class="label">Layer 4</span><h3>Gesture</h3><p>On hover, one idea. The lock opens and its height re-measures from 152 to 174.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="zone" data-dim>
+    <div class="inner tight">
+      <div class="head rise">
+        <div><span class="label">03 · Built in</span><h2>The rules come with every figure.</h2></div>
+      </div>
+    </div>
+    <div class="trio">
+      <div class="card rise"><div class="fig" id="f-gauge"></div><div class="txt"><h3>Measured, not typed</h3><p><code>Ø160</code> reads 160 only while the dial is 160 across.</p></div></div>
+      <div class="card rise"><div class="fig" id="f-calendar"></div><div class="txt"><h3>Time or pointer</h3><p>Let it play, or hand the timeline to the pointer. Try it here.</p></div></div>
+      <div class="card rise"><div class="fig" id="f-database"></div><div class="txt"><h3>Light and dark</h3><p>Both inks ship. This one always shows the other.</p></div></div>
+    </div>
+  </section>
+
+  <section class="zone" id="figures" data-dim>
+    <div class="inner tight">
+      <div class="head rise">
+        <div><span class="label">04 · Figures</span><h2>For the pages every product has.</h2></div>
+        <p>Hover to play. Copy a component from its corner.</p>
+      </div>
+    </div>
+    <div class="bar">
+      <div class="tabs" role="group" aria-label="Filter figures" id="filters"></div>
+      <div class="seg" role="group" aria-label="Gesture driven by"><button data-mode="time" aria-pressed="true">Time</button><button data-mode="scrub" aria-pressed="false">Pointer</button></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <button class="showall" id="showall">All 50 figures</button>
+  </section>
+
+  <section class="zone" id="install" data-dim>
+    <div class="inner tight">
       <div class="head rise">
         <div><span class="label">05 · Install</span><h2>One package.<br>No dependencies.</h2></div>
-        <p>A figure fills its parent's width. Import one or all of them; the ones you don't use stay out of your bundle.</p>
+        <p>Import one figure or all of them.</p>
       </div>
     </div>
     <div class="code">
@@ -170,66 +170,69 @@ figure.destroy()</pre>
       </div>
       <div>
         <ul class="opts">
-          <li><code>play</code><span>Runs the gesture on its own while the figure is on screen.</span></li>
+          <li><code>play</code><span>Runs the gesture on its own while on screen.</span></li>
           <li><code>scrub</code><span>Hands the gesture to the pointer, left to right.</span></li>
-          <li><code>theme</code><span><code>auto</code>, <code>light</code> or <code>dark</code>. Auto follows your page.</span></li>
-          <li><code>caption</code><span>The title block with the name and the live readout.</span></li>
+          <li><code>theme</code><span><code>auto</code>, <code>light</code> or <code>dark</code>.</span></li>
+          <li><code>caption</code><span>The title block with the live readout.</span></li>
           <li><code>inspect</code><span>The crosshair that snaps to points and radii.</span></li>
-          <li><code>onRead</code><span>Gets the readout each time it changes: <code>"gap 18"</code>, <code>"f/2.8 · Ø118"</code>.</span></li>
+          <li><code>onRead</code><span>The readout as it changes: <code>"gap 18"</code>.</span></li>
         </ul>
       </div>
     </div>
   </section>
 
-  <section class="zone" id="engine">
-    <div class="inner" style="padding-bottom:40px">
+  <section class="zone" id="engine" data-dim>
+    <div class="inner tight">
       <div class="head rise">
-        <div><span class="label">06 · Engine</span><h2>Any figure you need,<br>on the same engine.</h2></div>
-        <p>Underdraw is an engine, not only a set. A figure is one function that returns its geometry for a moment of its gesture. The engine does the rest: construction, live dimensions, the inspector, both inks and one shared animation loop. The logotype at the top of this page is a custom figure.</p>
+        <div><span class="label">06 · Engine</span><h2>Any figure, same engine.</h2></div>
+        <p>A figure is one function that returns its geometry. The engine draws the rest. The logotype above is one.</p>
       </div>
     </div>
     <div class="code engine">
       <div>
-        <div class="ctabs"><span class="label" style="padding:9px 12px">badge.js</span></div>
+        <div class="ctabs"><span class="label" style="padding:9px 12px">switch.js</span></div>
 <pre><span class="k">import</span> { mount } <span class="k">from</span> <span class="s">'underdraw'</span>
-<span class="k">import</span> { circ, rr } <span class="k">from</span> <span class="s">'underdraw/geometry'</span>
+<span class="k">import</span> { rr, circ } <span class="k">from</span> <span class="s">'underdraw/geometry'</span>
 
-<span class="k">const</span> badge = {
-  id: <span class="s">'badge'</span>, name: <span class="s">'Badge'</span>, kind: <span class="s">'icon'</span>,
+<span class="k">const</span> toggle = {
+  id: <span class="s">'switch'</span>, name: <span class="s">'Switch'</span>, kind: <span class="s">'icon'</span>,
   width: 320, height: 320,
-  <span class="c">// one moment of the gesture: ek goes 0 → 1 on hover</span>
+  <span class="c">// ek goes 0 → 1 on hover</span>
   make: ({ ek }) => {
-    const r = 56 + 16 * ek
-    return {
-      name: <span class="s">'Badge'</span>, size: <span class="s">`R${Math.round(r)}`</span>,
-      fills: [circ([160, 160], r)],
-      holes: [rr(132, 154, 56, 12, 6)],
-      circles: [{ c: [160, 160], r: 72, n: <span class="s">'Reach'</span>, s: <span class="s">'dash'</span> }],
+    <span class="k">const</span> x = 112 + 96 * ek
+    <span class="k">return</span> {
+      name: <span class="s">'Switch'</span>, size: ek > .5 ? <span class="s">'on'</span> : <span class="s">'off'</span>,
+      fills: [rr(80, 128, 160, 64, 32)],
+      holes: [circ([x, 160], 24)],
+      circles: [{ c: [112, 160], r: 32, n: <span class="s">'End'</span>, s: <span class="s">'dash'</span> },
+                { c: [208, 160], r: 32, n: <span class="s">'End'</span>, s: <span class="s">'dash'</span> }],
       lines: [{ a: [64, 160], b: [256, 160], s: <span class="s">'axis'</span> }],
-      <span class="c">// the engine prints the real radius over 'R56'</span>
-      dims: [{ t: <span class="s">'r'</span>, c: [160, 160], r, a: -45, label: <span class="s">'R56'</span> }],
-      points: [{ p: [160, 160], n: <span class="s">'Centre'</span> }],
+      <span class="c">// the engine prints the real travel over '96'</span>
+      dims: [{ t: <span class="s">'h'</span>, x1: 112, x2: x, y: 226,
+               label: ek > .1 ? <span class="s">'96'</span> : <span class="s">''</span> },
+             { t: <span class="s">'h'</span>, x1: 80, x2: 240, y: 104, label: <span class="s">'160'</span> }],
+      points: [{ p: [x, 160], n: <span class="s">'Knob'</span> }],
     }
   },
 }
 
-mount(document.querySelector(<span class="s">'#badge'</span>), badge)</pre>
+mount(document.querySelector(<span class="s">'#switch'</span>), toggle)</pre>
       </div>
       <div class="live">
-        <div id="f-badge"></div>
+        <div id="f-switch"></div>
         <ul class="opts">
-          <li><code>you write</code><span>The geometry: solids, holes, construction, dimensions, named points.</span></li>
-          <li><code>it draws</code><span>Layers, draw-in, measured labels, inspector, themes, pointer and scrub.</span></li>
+          <li><code>you write</code><span>Solids, holes, construction, dimensions, named points.</span></li>
+          <li><code>it draws</code><span>Layers, measured labels, inspector, themes, pointer.</span></li>
         </ul>
       </div>
     </div>
   </section>
 
-  <section class="zone" id="skill">
-    <div class="inner" style="padding-bottom:40px">
+  <section class="zone" id="skill" data-dim>
+    <div class="inner tight">
       <div class="head rise">
         <div><span class="label">07 · Skill</span><h2>Or let an agent draw it.</h2></div>
-        <p>The Underdraw skill teaches a coding agent the rules I drew by. Describe an idea and it draws a new figure on the same engine, then checks it with the same audit.</p>
+        <p>Describe an idea. The skill draws it to the same rules and runs the same audit.</p>
       </div>
     </div>
     <div class="skill">
@@ -242,21 +245,35 @@ mount(document.querySelector(<span class="s">'#badge'</span>), badge)</pre>
         <div>&nbsp; underdraw-funnel.html</div>
       </div>
       <ol class="rules">
-        <li><span><b>Complete at rest.</b> Before anything moves, it's a finished icon.</span></li>
-        <li><span><b>One gesture.</b> The motion tells one story, and the readout names it.</span></li>
-        <li><span><b>Construction stays.</b> Under the solid in line colour, across it in paper.</span></li>
-        <li><span><b>Numbers are measured.</b> Three or four dimensions, each on real geometry.</span></li>
-        <li><span><b>Labels stay clear.</b> Off the solid, inside the sheet, apart from each other.</span></li>
+        <li><span><b>Complete at rest.</b> A finished icon before anything moves.</span></li>
+        <li><span><b>One gesture.</b> One story, named by the readout.</span></li>
+        <li><span><b>Construction stays.</b> Under the solid and across it.</span></li>
+        <li><span><b>Numbers are measured.</b> Each dimension on real geometry.</span></li>
+        <li><span><b>Labels stay clear.</b> Off the solid, apart from each other.</span></li>
       </ol>
     </div>
   </section>
 
-  <section class="zone" id="story">
+  <section class="zone" id="process" data-dim>
+    <div class="inner tight">
+      <div class="head rise">
+        <div><span class="label">08 · Process</span><h2>Four decisions behind the set.</h2></div>
+      </div>
+    </div>
+    <div class="decisions">
+      <article class="rise"><span class="label">01</span><h3>Draw in the devtools' own language</h3><p>Construction lines and dimensions are how devtools explain themselves. Nobody had made product figures in that language, so every figure starts as a construction on a 320 grid.</p></article>
+      <article class="rise"><span class="label">02</span><h3>Rest is finished, motion tells one story</h3><p>At rest every figure is a complete icon you could ship as is. The gesture adds one idea and never repairs the rest state.</p></article>
+      <article class="rise"><span class="label">03</span><h3>Numbers that can't lie</h3><p>Labels are templates the engine fills with what it measures. An audit checks that every dimension sits on real geometry; the polish pass fixed 83 places where it didn't.</p></article>
+      <article class="rise"><span class="label">04</span><h3>Machines with true ratios</h3><p>The heroes are real mechanisms. Each gear's rpm comes from its tooth count, and the planetary set turns at 4:1 because its ring has 36 teeth to the sun's 12.</p></article>
+    </div>
+  </section>
+
+  <section class="zone" id="story" data-dim>
     <div class="story">
       <div class="txt rise">
-        <span class="label">08 · Why I drew these</span>
-        <p style="margin-top:22px">I'm a product designer. The product sites I keep going back to are devtools: Modal, Linear, Vercel, GitHub. They explain themselves with drawings that are precise and honest. Thin rules, real numbers, nothing added for decoration.</p>
-        <p>Most teams can't commission that kind of illustration for every feature, empty state and pricing page. So I drew a set anyone can use. Every figure is set out on a 320 grid, the way I'd draw it on paper, and I left the construction in because it's the part I like most.</p>
+        <span class="label">09 · Why I drew these</span>
+        <p style="margin-top:22px">I'm a product designer. The sites I keep going back to are devtools: Modal, Linear, Vercel, GitHub. They explain the product with drawings that are exact, with real numbers and nothing added for looks.</p>
+        <p>Most teams can't commission that for every feature, empty state and pricing page, so I drew a set anyone can use.</p>
         <div class="sig">
           <img src="https://mykytasyvash.art/portrait.jpg" alt="Mykyta Syvash" width="44" height="44" onerror="this.remove()">
           <div><b>Mykyta Syvash</b><span>Product designer</span></div>

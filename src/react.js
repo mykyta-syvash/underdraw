@@ -8,7 +8,7 @@
 import { createElement, forwardRef, useEffect, useRef } from 'react';
 import { mount, figures } from './index.js';
 
-const OPTIONS = ['play', 'scrub', 'theme', 'caption', 'inspect', 'intro', 'label', 'title'];
+const OPTIONS = ['play', 'scrub', 'theme', 'caption', 'inspect', 'intro', 'demo', 'label', 'title'];
 
 function component(def, displayName) {
   const C = forwardRef(function UnderdrawFigure(props, ref) {

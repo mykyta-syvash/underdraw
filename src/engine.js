@@ -251,7 +251,7 @@ function intro(st) {
   introReset = setTimeout(() => { intros = 0; }, 400);
   const d = 60 + 140 * (intros++ % 3);
   st.timers.push(setTimeout(() => st.root.classList.add('ud-on'), d));
-  if (st.def.kind !== 'hero' && !st.o.play && !st.o.scrub) {
+  if (st.def.kind !== 'hero' && !st.o.play && !st.o.scrub && st.o.demo) {
     st.timers.push(setTimeout(() => st.go(1), d + 1700));
     st.timers.push(setTimeout(() => { if (!st.pointer) st.go(0); }, d + 3300));
   }
@@ -260,7 +260,7 @@ function intro(st) {
 /* ---------------------------------------------------------------- */
 /* mount: draw a figure definition into an element.                   */
 /* ---------------------------------------------------------------- */
-export const DEFAULTS = Object.freeze({ play: false, scrub: false, theme: 'auto', caption: true, inspect: true, intro: true, label: undefined, title: undefined, onRead: undefined });
+export const DEFAULTS = Object.freeze({ play: false, scrub: false, theme: 'auto', caption: true, inspect: true, intro: true, demo: true, label: undefined, title: undefined, onRead: undefined });
 
 export function mount(host, def, options = {}) {
   if (typeof document === 'undefined' || !host || !host.appendChild) throw new TypeError('underdraw: mount() needs a DOM element. Call it in an effect, in onMount, or in a script after the element.');
