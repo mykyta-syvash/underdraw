@@ -209,7 +209,10 @@ pre .c { color: var(--faint); } pre .s { color: var(--ink); } pre .k { color: va
 .story .sig { margin-top: 32px; display: flex; align-items: center; gap: 14px; }
 .story .sig img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; filter: grayscale(1) contrast(1.05); }
 .story .sig b { display: block; font: 600 16px/1.2 var(--sans); color: var(--ink); }
-.story .sig span { font-size: 14px; color: var(--soft); }
+.story .sig span { display: block; font-size: 14px; color: var(--soft); }
+.story .sig a { display: inline-block; margin-top: 8px; font-size: 14px; color: var(--ink); border-bottom: 1px solid var(--rule-2); transition: border-color .2s; }
+.story .sig a:hover { border-color: var(--ink); }
+.story .sig { align-items: flex-start; }
 .stamp { border-left: 1px solid var(--rule); display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; align-content: stretch; }
 .stamp a.v { justify-self: start; }
 .stamp > div { padding: 14px var(--pad); border-top: 1px solid var(--rule); min-height: 74px; }
