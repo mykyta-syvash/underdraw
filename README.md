@@ -21,6 +21,8 @@
 
 A technical drawing earns trust because its numbers are real. Underdraw applies that to product illustration. Each figure is built the way a draftsman sets one out: circles, tangents and axes first, then the solid, then the dimensions. All three layers stay on screen.
 
+It is made first for startups and small teams that explain their product on a new page every week, usually without an illustrator: drop a figure into a feature section, an empty state or a pricing page, and it explains the product the way the best devtools do.
+
 - **Measured, not typed.** A dimension's label is a template. On every frame the engine replaces the number with the length, radius or angle the dimension actually spans, so `Ø140` can only read 140 while the circle is 140 across.
 - **Finished at rest.** Without any motion, every figure is a complete icon. Hover adds one idea: a lock opens, a funnel lets dots through, a gear train speeds up at its real ratios.
 - **Checked in a browser.** `npm run audit` confirms that every dimension starts and ends on real geometry and that no label sits on the solid shape.
