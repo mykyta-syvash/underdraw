@@ -145,7 +145,7 @@ In React: `<Figure figure={toggle} />`. Run `audit(handle)` in the browser to ch
 npx skills add mykyta-syvash/underdraw
 ```
 
-Then, in Claude Code, Cursor, Codex or any agent that reads skills: `/underdraw a sales funnel`. The skill proposes a few concepts, draws the one you choose to the rules of the set, audits it, and returns a single HTML file that works offline.
+Then ask your agent for a figure: `/underdraw a sales funnel` in Claude Code, or "draw an Underdraw figure of a sales funnel" in Cursor, Codex or any agent that reads skills. The skill proposes a few concepts, draws the one you choose to the rules of the set, audits it, and returns a single HTML file that works offline.
 
 ## Behaviour
 

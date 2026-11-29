@@ -35,8 +35,9 @@ export const CSS = `
 :where(.ud-con.ud-over *,.ud-hot .ud-con.ud-over *){stroke:var(--ud-paper)}
 :where(.ud-con .ud-dash){stroke-dasharray:2 3}
 :where(.ud-con .ud-axis){stroke-dasharray:10 3 2 3}
-:where(.ud-con .ud-draw){stroke-dasharray:1;stroke-dashoffset:1}
+:where(.ud-con .ud-draw){stroke-dasharray:var(--ud-s,1) var(--ud-s,1);stroke-dashoffset:var(--ud-s,1)}
 :where(.ud-on .ud-con .ud-draw){stroke-dashoffset:0}
+:where(.ud-drawn .ud-con .ud-draw){stroke-dasharray:none}
 :where(.ud-con .ud-fade){opacity:0}
 :where(.ud-on .ud-con .ud-fade){opacity:1}
 :where(.ud-dims){opacity:0;transition:opacity .5s ease 1.1s}
@@ -244,13 +245,24 @@ function watch() {
   }), { threshold: [0, .2] });
 }
 
+/* The draw-in is a dash against pathLength="1". On a non-scaling stroke Chrome measures that dash
+   in screen pixels, so a figure drawn larger than its viewBox would show only 1/scale of each line.
+   The dash is set to the scale for the draw-in, and dropped once the lines are in. */
+function reveal(st, delay = 0, instant = false) {
+  const r = st.root;
+  const show = () => { r.style.setProperty('--ud-s', String(Math.max(1, r.getBoundingClientRect().width / st.W))); r.classList.add('ud-on'); };
+  if (delay) st.timers.push(setTimeout(show, delay)); else show();
+  clearTimeout(st.drawn);
+  if (instant) r.classList.add('ud-drawn'); else st.drawn = setTimeout(() => r.classList.add('ud-drawn'), delay + 1000);
+}
+
 function intro(st) {
   st.introduced = true;
-  if (!st.o.intro || reduceMotion) { st.root.classList.add('ud-on'); return; }
+  if (!st.o.intro || reduceMotion) { reveal(st, 0, true); return; }
   clearTimeout(introReset);
   introReset = setTimeout(() => { intros = 0; }, 400);
   const d = 60 + 140 * (intros++ % 3);
-  st.timers.push(setTimeout(() => st.root.classList.add('ud-on'), d));
+  reveal(st, d);
   if (st.def.kind !== 'hero' && !st.o.play && !st.o.scrub && st.o.demo) {
     st.timers.push(setTimeout(() => st.go(1), d + 1700));
     st.timers.push(setTimeout(() => { if (!st.pointer) st.go(0); }, d + 3300));
@@ -327,7 +339,7 @@ export function mount(host, def, options = {}) {
     root.classList.add('ud-hot');
     clearTimers();
     if (!st.introduced) intro(st);
-    root.classList.add('ud-on');
+    if (!root.classList.contains('ud-on')) reveal(st, 0);
     if (!reduceMotion && !st.o.play && !st.o.scrub && def.kind !== 'hero') st.go(1);
   };
   const onMove = e => {
@@ -349,7 +361,7 @@ export function mount(host, def, options = {}) {
 
   host.appendChild(root);
   applyTheme(st);
-  if (!st.o.intro) { root.classList.add('ud-on', 'ud-still'); requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('ud-still'))); }
+  if (!st.o.intro) { root.classList.add('ud-on', 'ud-drawn', 'ud-still'); requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('ud-still'))); }
   svg._ud = st;
   live.add(st);
   io.observe(svg);
@@ -367,6 +379,7 @@ export function mount(host, def, options = {}) {
     /** Remove everything the figure added. */
     destroy() {
       clearTimers();
+      clearTimeout(st.drawn);
       live.delete(st);
       io.unobserve(svg);
       svg.removeEventListener('pointerenter', onEnter);

@@ -4,7 +4,12 @@
   Fill the two marked spots, save as underdraw-<id>.html:
     1. replace the UNDERDRAW comment with the whole of assets/underdraw.iife.js
     2. replace the FIGURE comment with the figure definition (const figure = { ... })
-  Open with #check to get the audit as JSON in <pre id="audit">.
+  Or build it with: node build.mjs figure.js underdraw-<id>.html
+  Any hash draws a still frame with no intro, for checks and screenshots:
+    #check                       the audit, as JSON in <pre id="audit">
+    #theme=light                 rest, in the light theme
+    #theme=dark&k=1&phase=0.4    an icon mid-gesture
+    #theme=dark&t=3&px=760       a hero after 3 s with the pointer at x = 760
 -->
 <html lang="en" data-theme="dark">
 <head>
@@ -16,8 +21,8 @@
 [data-theme="light"]{--bg:#fafaf8;--rule:#e6e6e2;--text:#1d1d1f;--soft:#8e8e89;color-scheme:light}
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--text);font:11px/1.4 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.04em;padding:32px 16px;transition:background .3s}
-.top{width:min(720px,100%);margin:0 auto 14px;display:flex;justify-content:space-between;gap:12px;text-transform:uppercase;color:var(--soft)}
-.ctrls{display:flex;gap:8px}
+.top{width:min(720px,100%);margin:0 auto 14px;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px;text-transform:uppercase;color:var(--soft)}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px}
 .switch{display:flex;gap:2px;border:1px solid var(--rule);padding:2px}
 .switch button{all:unset;cursor:pointer;padding:4px 10px;color:var(--soft)}
 .switch button[aria-pressed="true"]{background:var(--rule);color:var(--text)}
@@ -41,13 +46,28 @@ pre{white-space:pre-wrap;width:min(720px,100%);margin:14px auto 0;color:var(--so
 
 const { mount, audit } = Underdraw;
 const host = document.getElementById('figure');
-if (figure.kind === 'hero') host.classList.add('wide');
-const check = location.hash === '#check';
-const handle = mount(host, figure, { intro: !check, play: figure.kind === 'hero' });
+const hero = figure.kind === 'hero';
+if (hero) { host.classList.add('wide'); document.getElementById('mode').style.display = 'none'; }
+document.title = `${figure.name} · Underdraw`;
+const opt = new URLSearchParams(location.hash.slice(1));
+const still = location.hash.length > 1;
 const press = (box, b) => box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-document.querySelectorAll('#theme button').forEach(b => b.onclick = () => { document.documentElement.dataset.theme = b.dataset.t; press(b.parentNode, b); });
-document.querySelectorAll('#mode button').forEach(b => b.onclick = () => { handle.update({ scrub: b.dataset.m === 'scrub', play: b.dataset.m === 'play' || figure.kind === 'hero' }); press(b.parentNode, b); });
-if (check) setTimeout(() => { const pre = document.createElement('pre'); pre.id = 'audit'; pre.textContent = JSON.stringify(audit(handle), null, 1); document.body.appendChild(pre); }, 60);
+const setTheme = t => { document.documentElement.dataset.theme = t; press(document.getElementById('theme'), document.querySelector(`#theme [data-t="${t}"]`)); };
+if (opt.get('theme') === 'light' || opt.get('theme') === 'dark') setTheme(opt.get('theme'));
+const handle = mount(host, figure, { intro: !still, play: hero && !still });
+document.querySelectorAll('#theme button').forEach(b => b.onclick = () => setTheme(b.dataset.t));
+document.querySelectorAll('#mode button').forEach(b => b.onclick = () => { handle.update({ scrub: b.dataset.m === 'scrub', play: b.dataset.m === 'play' }); press(b.parentNode, b); });
+if (still && !opt.has('check')) {
+  // a still frame: run make() for t seconds at 60 fps (heroes advance their mem), then draw the last frame
+  const num = (key, d) => (opt.has(key) ? Number(opt.get(key)) : d);
+  const k = num('k', 0), phase = num('phase', 0), T = num('t', 0), px = opt.has('px') ? num('px') : undefined, py = num('py', figure.height / 2);
+  const mem = {}, steps = Math.round(T * 60);
+  let f;
+  for (let i = 0; i <= steps; i++) f = figure.make({ k, ek: k * k * (3 - 2 * k), phase, t: i / 60, dt: i ? 1 / 60 : 0, mem, px, py: px === undefined ? undefined : py, hover: px !== undefined });
+  handle.__state.mem = mem;
+  handle.__state.draw(f);
+}
+if (opt.has('check')) { const pre = document.createElement('pre'); pre.id = 'audit'; pre.textContent = JSON.stringify(audit(handle), null, 1); document.body.appendChild(pre); }
 </script>
 </body>
 </html>

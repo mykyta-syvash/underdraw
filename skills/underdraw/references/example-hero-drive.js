@@ -1,4 +1,5 @@
-import { clamp, P, add, unit, angOf, circ, gearShape } from '../geometry.js';
+// A page-ready figure from the set: a plain script, helpers taken from the bundle.
+const { clamp, P, add, unit, angOf, circ, gearShape } = Underdraw.geometry;
 
 function drive(s) {
   const mem = s.mem;
@@ -33,4 +34,4 @@ function drive(s) {
   };
 }
 
-export default { id: "drive", name: "Drive", width: 960, height: 400, kind: "hero", label: "A train of four spur gears, Z12 to Z10.", gesture: "The pointer sets the speed; each rpm follows the tooth counts.", make: drive };
+const figure = { id: "drive", name: "Drive", width: 960, height: 400, kind: "hero", label: "A train of four spur gears, Z12 to Z10.", gesture: "The pointer sets the speed; each rpm follows the tooth counts.", make: drive };

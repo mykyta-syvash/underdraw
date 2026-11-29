@@ -1,6 +1,6 @@
 {
   "name": "underdraw",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Drafting figures for the web. Fifty-six figures that show the geometry they are built from, with dimensions that measure themselves as they move. For React and for anything with a DOM.",
   "keywords": [
     "illustration",

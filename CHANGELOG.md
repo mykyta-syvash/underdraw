@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.3
+
+- Construction lines are drawn in full at any size. Chrome measures the draw-in dash in screen pixels, so a figure shown larger than its viewBox showed only part of each line (about two thirds at 1.5×), and extension lines stopped short of their dimensions.
+- `roundPoly` rounds corners in either winding; counter-clockwise points used to give notched corners.
+- `audit()` measures the solid from its ink only, so a large hole no longer reads as a shape near the frame.
+- The skill: a build script for the page, a check command that works as written, still frames by hash for screenshots (`#theme=light&k=1`, `#t=3&px=880` for heroes), page-ready examples, and a complete list of helpers.
+
 ## 0.1.2
 
 - A new README, built around the idea, with a hero animation.

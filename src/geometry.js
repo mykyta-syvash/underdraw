@@ -67,11 +67,15 @@ export function clipBelow(pts, y0) {
   return out;
 }
 export function roundPoly(pts, r) {
+  // the corner arcs turn with the polygon, so the points may run either way round
+  let area = 0;
+  for (let i = 0; i < pts.length; i++) { const p = pts[i], q = pts[(i + 1) % pts.length]; area += p[0] * q[1] - q[0] * p[1]; }
+  const sweep = area < 0 ? 0 : 1;
   const n = pts.length; let d = '';
   for (let i = 0; i < n; i++) {
     const v = pts[i], u1 = unit(v, pts[(i - 1 + n) % n]), u2 = unit(v, pts[(i + 1) % n]);
     const th = Math.acos(clamp(u1[0] * u2[0] + u1[1] * u2[1], -1, 1)), t = r / Math.tan(th / 2);
-    d += (i ? ' L' : 'M') + pt(add(v, u1, t)) + ` A${r},${r} 0 0 1 ${pt(add(v, u2, t))}`;
+    d += (i ? ' L' : 'M') + pt(add(v, u1, t)) + ` A${r},${r} 0 0 ${sweep} ${pt(add(v, u2, t))}`;
   }
   return d + ' Z';
 }

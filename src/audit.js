@@ -63,7 +63,7 @@ function layoutOf(h) {
     const toV = b => ({ x: (b.left - sR.left) / k, y: (b.top - sR.top) / k, w: b.width / k, h: b.height / k });
     [...POSES, { k: 1, ek: 1, phase: .9 }, { k: 1, ek: 1, phase: 2.7 }].forEach((ps, pi) => {
       pose(st, ps);
-      const real = [...svg.querySelectorAll('.ud-shape path')].filter(e => { const b = e.getBBox(); return b.width > .6 && b.height > .6 && !(b.x === 0 && b.y === 0); }).map(e => toV(e.getBoundingClientRect()));
+      const real = [...svg.querySelectorAll('.ud-shape path.ud-fill')].filter(e => { const b = e.getBBox(); return b.width > .6 && b.height > .6 && !(b.x === 0 && b.y === 0); }).map(e => toV(e.getBoundingClientRect()));
       const bb = real.reduce((a, b) => ({ x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), x2: Math.max(a.x2, b.x + b.w), y2: Math.max(a.y2, b.y + b.h) }), { x: 1e9, y: 1e9, x2: -1e9, y2: -1e9 });
       if (pi === 0) { r.bbox = [bb.x, bb.y, bb.x2 - bb.x, bb.y2 - bb.y].map(Math.round); r.center = [Math.round((bb.x + bb.x2) / 2 - st.W / 2), Math.round((bb.y + bb.y2) / 2 - st.H / 2)]; }
       const texts = [...svg.querySelectorAll('.ud-dims text')].filter(t => t.textContent.trim()).map(t => ({ t: t.textContent, b: toV(t.getBoundingClientRect()) }));

@@ -1,4 +1,5 @@
-import { R2, back, circ, rr, poly } from '../geometry.js';
+// A page-ready figure from the set: a plain script, helpers taken from the bundle.
+const { R2, back, circ, rr, poly } = Underdraw.geometry;
 
 function lock(s) {
   const lift = s.k > 0 ? 22 * back(s.k) : 0, y = 128 - lift, Sc = [160, y];
@@ -24,4 +25,4 @@ function lock(s) {
   };
 }
 
-export default { id: "lock", name: "Lock", width: 320, height: 320, kind: "icon", offset: [0, -4], scrub: "k", label: "A padlock with a keyhole.", gesture: "The shackle lifts and swings open; the height re-measures from 152 to 174.", make: lock };
+const figure = { id: "lock", name: "Lock", width: 320, height: 320, kind: "icon", offset: [0, -4], scrub: "k", label: "A padlock with a keyhole.", gesture: "The shackle lifts and swings open; the height re-measures from 152 to 174.", make: lock };
